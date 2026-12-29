@@ -25,6 +25,7 @@ The [input manifest](ijgis/data_manifest.csv) maps 25 inputs to archived results
 | Figures 5 and 6 | [ArcMap instructions](ijgis/README.md#zonal-maps), [long-path contributions](ijgis/maps/fig05/) and [zonal rank changes](ijgis/maps/fig06/) |
 | Table 4 | [Agreement between the two reference comparisons](reproduction/final_audit/local_references/reference_direction_agreement.csv) |
 | Table 5 | [AP under different background weights and sampling schemes](ijgis/rebuild.py) |
+| Supplementary Tables S1–S4 and Figure S1 | [Two-page supplement](ijgis/supplementary/Supplementary_Material.pdf), [fold-level data](ijgis/supplementary/tables/) and [reproduction instructions](ijgis/supplementary/) |
 | Figure 7 | [Independent model selection](reproduction/selection_alignment/Runner.md), [adjacency controls](reproduction/adjacency_attribute_completion/README.md) and [plotting code](ijgis/plot_figures.py) for 24 conditions |
 
 ## Data access

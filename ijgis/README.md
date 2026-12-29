@@ -33,6 +33,7 @@ The preparation step creates 25 input tables in the ignored data directory. It c
 | Figure 6 | `maps/fig06/` supplies the classes of mean gains, losses and reference ordering. The two magnitude maps average the positive and negative parts over **all** eligible cells in each zone, including zero for changes in the opposite direction. |
 | Figure 7 | `data/unit_metrics.csv` contains 1,080 matched units. The 120 fold means in `fold_values.csv` yield the 24 conditions in `conditions.csv`. The export contains both D8 contrasts, of which the figure uses D8 minus Adj. |
 | Table 5 | `main_units.csv` yields equal-weight AP, reweighted AP and sampled AP. `baseline.csv` and `paired.csv` provide comparison values. The output also includes the top-decile recall comparison. |
+| Tables S1–S4 and Figure S1 | Run `python supplementary/build.py --pdf` to regenerate the [supplement](supplementary/Supplementary_Material.pdf) and [four CSV tables](supplementary/tables/) from the archived results. The [guide](supplementary/) explains the fold numbers, units and spatial checks. |
 
 ### Units and averaging
 

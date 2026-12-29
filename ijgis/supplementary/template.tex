@@ -1,0 +1,130 @@
+% Supplementary material. Use pdfLaTeX to compile the populated file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,array,tikz}
+\definecolor{beijing}{HTML}{176D89}
+\definecolor{zhengzhou}{HTML}{CC5B21}
+\usepackage[a4paper,textwidth=458pt,textheight=704pt,centering,footskip=26pt]{geometry}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pdfinfo{/Title (Supplementary material for When does a domain-informed graph outperform ordinary adjacency?) /Author ()}
+\renewcommand{\thepage}{S\arabic{page}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\blocktitle}[1]{\par\vspace{13pt}{\large\bfseries #1\par}\vspace{5pt}}
+\newcommand{\tabtitle}[2]{\par\vspace{9pt}{\fontsize{10.4}{12.5}\selectfont\textbf{Table S#1.} #2\par}\vspace{5pt}}
+\newcommand{\tnote}[1]{\par\vspace{4pt}{\fontsize{9.6}{11.6}\selectfont #1\par}}
+\newcommand{\bodytable}{\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.14}}
+\newcommand{\grouphead}[1]{\multicolumn{3}{c}{#1}}
+\newcommand{\paths}{$0$ & $1$ & $\geq 2$}
+\newcommand{\pagehead}[1]{{\small\bfseries #1\par}\vspace{4pt}\hrule height .5pt\vspace{9pt}}
+\begin{document}
+\pagehead{SUPPLEMENTARY MATERIAL}
+{\fontsize{13.2}{16}\selectfont\bfseries
+When does a domain-informed graph outperform ordinary adjacency?\par}
+{\fontsize{12.2}{15}\selectfont
+A diagnostic framework for graph-based urban flood-record ranking\par}
+
+\blocktitle{Rankings by spatial fold}
+Each model ranks the same 200\,m cells in a test fold for Beijing (2023) or Zhengzhou (2021). The local model ($\OO$) uses only the 18 attributes of the focal cell. Ordinary adjacency ($\A$) includes all eligible neighbours sharing an edge or corner. Upstream selection ($\D$) retains only those draining directly into the cell under D8 routing. Both use one step of fixed aggregation.
+
+\tabtitle{1}{Test cells, average precision (AP) and paired differences under equal cell weights.}
+{\bodytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Test cells} & \grouphead{AP (\%)} & \grouphead{AP difference (pp)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+City & Fold & All & Recorded & $\OO$ & $\A$ & $\D$ & $\A-\OO$ & $\D-\A$ & $\D-\OO$\\
+\midrule
+%S1%
+\bottomrule
+\end{tabular*}\par}
+\tnote{Each fold used five training samples of 100 recorded and 2,000 background cells, with three fits per sample. AP and its differences in percentage points (pp) are means over the 15 paired fits.}
+
+\blocktitle{Threshold precision by upstream path length}
+At each recorded cell's score threshold, precision is the share of cells with reports among all test cells at or above that score. For each recorded cell, we subtract the reference precision from D8 precision. We then average these differences by the length of the longest upstream path ending at the cell.
+
+\tabtitle{2}{Recorded cells and mean changes in threshold precision by path length $L$.}
+{\bodytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+ & & \grouphead{Recorded cells} & \grouphead{$\D-\OO$ (pp)} & \grouphead{$\D-\A$ (pp)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+City & Fold & \makebox[18pt][r]{$0$} & \makebox[18pt][r]{$1$} & \makebox[18pt][r]{$\geq 2$} & \paths & \paths\\
+\midrule
+%S2%
+\bottomrule
+\end{tabular*}\par}
+\tnote{$L$ counts upstream edges within the test fold. Cells with $L=0$ have no upstream neighbours. In Zhengzhou, 233 of the 791 recorded cells ($29.5\%$) have paths of at least two edges.}
+
+\newpage
+\pagehead{SUPPLEMENTARY MATERIAL\hfill SPATIAL FOLDS}
+{\large\bfseries Contributions to the change in average precision\par}\vspace{5pt}
+Group $g$ contains $m_g$ of the $M$ recorded cells in a fold. Its contribution $C_g$ to the AP difference equals its share of recorded cells times its mean change in threshold precision.
+\[
+ C_g=\frac{m_g}{M}\,\overline{\Delta p}_g,\qquad
+ \Delta\mathrm{AP}=C_0+C_1+C_{\geq 2}.
+\]
+In Zhengzhou fold~1, the 41 long-path cells contributed \mbox{$(41/159)\times(-1.0500)\approx-0.2708$\,pp} to $\D-\A$. The other groups contributed $+0.5175$ and $+0.1417$\,pp, leaving a net gain of $0.3884$\,pp.
+
+\tabtitle{3}{Contributions to each AP difference by longest upstream path $L$ (pp).}
+{\bodytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+ & & \grouphead{$\A-\OO$} & \grouphead{$\D-\A$} & \grouphead{$\D-\OO$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+City & Fold & \paths & \paths & \paths\\
+\midrule
+%S3%
+\bottomrule
+\end{tabular*}\par}
+\tnote{Group sums reproduce Table~S1 before rounding. Table~3 in the article weights folds equally. In Zhengzhou, the long-path share of the net $\D-\A$ loss is $(-0.2384)/(-0.3316)\approx71.9\%$.}
+
+\blocktitle{Sensitivity to spatial folds}
+Restricting paths to each test fold reclassified 9 long-path cells in Beijing and 22 in Zhengzhou.
+
+\tabtitle{4}{Long-path contributions to $\D-\A$ for paths traced citywide or within each fold.}
+{\bodytable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Recorded cells} & \multicolumn{2}{c}{Mean contribution (pp)} & \multicolumn{2}{c}{Negative folds}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+City & Citywide & To $0$ & To $1$ & Still $\geq 2$ & Citywide & In fold & Citywide & In fold\\
+\midrule
+%S4%
+\bottomrule
+\end{tabular*}\par}
+\tnote{For cells with $L\geq 2$ on the city graph, the next three counts give $L$ after removing links across fold boundaries. Predictions stay fixed. Negative folds count how often the long-path contribution falls below zero.}
+
+\vspace{10pt}
+\centerline{\begin{tikzpicture}[x=905pt,y=12pt,font=\fontsize{9.5}{11}\selectfont]
+\node[zhengzhou,anchor=south] at (-.24,4.4) {\textbf{Zhengzhou (2021)}};
+\node[beijing,anchor=south] at (0,4.4) {\textbf{Beijing (2023)}};
+\node[rotate=90] at (-.350,2) {Omitted fold};
+\draw[black!75,thin] (-.325,4.45) -- (-.325,-.52) -- (.105,-.52);
+\draw[black!70,densely dotted,thin] (0,-.52) -- (0,4.45);
+\foreach \v/\t in {-.30/-0.30,-.25/-0.25,-.20/-0.20,-.15/-0.15,-.10/-0.10,-.05/-0.05,0/0,.05/0.05,.10/0.10}{
+  \draw[thin] (\v,-.52) -- ++(0,-.22) node[below,inner sep=1.7pt] {$\t$};
+}
+\def\zmean{%ZMEAN%}
+\def\bmean{%BMEAN%}
+\draw[zhengzhou!60,thin] (\zmean,-.4) -- (\zmean,4.4);
+\draw[beijing!60,thin] (\bmean,-.4) -- (\bmean,4.4);
+\foreach \k/\z/\b in {%PLOT%}{
+  \node[anchor=east] at (-.327,4-\k) {\k};
+  \draw[zhengzhou!70,line width=1.05pt] (\zmean,4-\k) -- (\z,4-\k);
+  \draw[beijing!70,line width=1.05pt] (\bmean,4-\k) -- (\b,4-\k);
+  \node[rectangle,fill=zhengzhou,inner sep=2.35pt] at (\z,4-\k) {};
+  \fill[beijing] (\b,4-\k) circle[radius=2.55pt];
+}
+\node[anchor=north] at (-.11,-1.86) {Long-path contribution to $\D-\A$ (pp)};
+\end{tikzpicture}}
+\tnote{\textbf{Figure S1.} Mean contribution after omitting each fold. Vertical coloured lines mark five-fold means. All four-fold means stay below zero in Zhengzhou, while the sign changes in Beijing.}
+\end{document}
