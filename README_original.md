@@ -55,7 +55,7 @@ Verify the published aggregates with
 Use Python 3.12. Create a virtual environment from the repository root.
 
 ```sh
-git clone https://github.com/guchennn/A-diagnostic-framework-for-evaluating-domain-informed-graphs-in-urban-flood-identification.git flood-graph-diagnostics
+git clone https://github.com/guchennn/When-does-a-domain-informed-graph-outperform-ordinary-adjacency.git flood-graph-diagnostics
 cd flood-graph-diagnostics
 python -m venv .venv
 ```

@@ -1,4 +1,4 @@
-# Decomposing the effects of neighbourhood choice on spatial rankings
+# When does a domain-informed graph outperform ordinary adjacency? A diagnostic framework for graph-based urban flood-record ranking
 
 This repository supports the Beijing (2023) and Zhengzhou (2021) flood-ranking experiments. It compares focal attributes alone (Own), eight-cell adjacency (Adj) and upstream flow connections (D8). The analysis separates changes in average precision (AP) by upstream path length and examines how those changes vary across neighbourhood definitions and evaluation conditions.
 

@@ -1,4 +1,4 @@
-# Decomposing the effects of neighbourhood choice on spatial rankings
+# When does a domain-informed graph outperform ordinary adjacency? A diagnostic framework for graph-based urban flood-record ranking
 
 This directory links the [archived numerical inputs](data_manifest.csv) to each table and figure. The city analyses start from aggregate results. The two synthetic experiments can be run from generated observations. No network access is needed after installing the numerical dependencies.
 
