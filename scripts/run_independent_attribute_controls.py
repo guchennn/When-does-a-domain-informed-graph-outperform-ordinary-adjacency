@@ -1,4 +1,4 @@
-"""Independently select each own/D8 predictor within each attribute condition."""
+"""Independently select own/D8 or adjacency predictors within each attribute condition."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from floodgnn_ceus.io import sha256_file
 from floodgnn_ceus.training import TaskKey, outer_refit_epochs, seed_from_name
 
 CONFIG = "configs/independent_attribute_controls_v1.yaml"
+ADJACENCY_CONFIG = "reproduction/adjacency_attribute_completion/config.yaml"
 FEATURE_LABELS = {"F18": "FULL-COMMON", "F16-noD8": "F16-noD8", "F14-noNeigh": "F14-noNeigh"}
 
 
@@ -227,23 +228,30 @@ def run_block(
 
 
 def main() -> None:
+    global CONFIG
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "check-inputs", "freeze", "probe", "train"))
     parser.add_argument("--city", choices=("zhengzhou", "beijing"))
+    parser.add_argument("--adjacency", action="store_true", help="Run only the paired G1 series.")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--limit", type=int, default=100000)
     args = parser.parse_args()
+    if args.adjacency:
+        CONFIG = ADJACENCY_CONFIG
     config = configuration()
     if args.action == "plan":
         count = sum(len(blocks(config, c)) for c in config["cities"])
+        choices = count * len(config["variants"])
         print(
             json.dumps(
                 {
                     "blocks": count,
-                    "independent_selections": count * 4,
-                    "inner_fold_fits": count * 4 * 2 * 3,
-                    "outer_fits": count * 4 * 3,
+                    "independent_selections": choices,
+                    "inner_fold_fits": choices
+                    * len(config["candidates"])
+                    * len(config["inner_folds"]),
+                    "outer_fits": choices * len(config["outer_seeds"]),
                     "numerical_replication_verified": False,
                 }
             )

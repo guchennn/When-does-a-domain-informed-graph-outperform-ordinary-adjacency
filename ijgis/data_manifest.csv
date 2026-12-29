@@ -1,0 +1,26 @@
+name,source,selection
+baseline.csv,results/performance/main_absolute.csv,all
+chain.csv,reproduction/controlled_validation/archive_analysis/group_summary.csv,all
+conditions.csv,reproduction/adjacency_attribute_completion/table6.csv,all
+cut.csv,reproduction/controlled_validation/archive_analysis/support_summary.csv,all
+feature_operations.csv,reproduction/final_audit/feature_operations.csv,all
+fit_contributions.csv,reproduction/final_audit/local_references/fit_contributions.csv,all
+fold_values.csv,reproduction/adjacency_attribute_completion/fold_values.csv,all
+full_graph_group_summary.csv,reproduction/final_audit/local_references/full_graph_group_summary.csv,all
+grid_contrasts.csv,reproduction/controlled_validation/archive_analysis/grid_contrasts.csv,all
+group_definition_sensitivity.csv,reproduction/final_audit/local_references/group_definition_sensitivity.csv,all
+leave_one_fold_out.csv,reproduction/final_audit/local_references/leave_one_fold_out.csv,all
+local.csv,reproduction/final_audit/local_references/fold_contrasts.csv,all
+main_units.csv,results/performance/main_units.csv,all
+paired.csv,results/performance/paired_intervals.csv,all
+reference_direction_agreement.csv,reproduction/final_audit/local_references/reference_direction_agreement.csv,all
+score.csv,reproduction/controlled_validation/controlled_ranking/summary.csv,all
+score_redistribution.csv,reproduction/controlled_validation/controlled_ranking/replicates.csv,redistribution and allocation with weight 0 and reference 1
+sites.csv,reproduction/final_audit/local_references/cell_direction_counts.csv,all
+study_contrasts.csv,reproduction/controlled_validation/archive_analysis/study_contrasts.csv,all
+summary.csv,reproduction/final_audit/local_references/summary.csv,all
+support_grid.csv,reproduction/controlled_validation/archive_analysis/support_grid.csv,all
+support_study.csv,reproduction/controlled_validation/archive_analysis/support_study.csv,all
+thresholds.csv,reproduction/controlled_validation/controlled_ranking/thresholds.csv,all
+transition_matrix.csv,reproduction/final_audit/group_migration/transition_matrix.csv,all
+unit_metrics.csv,reproduction/adjacency_attribute_completion/unit_metrics.csv,all

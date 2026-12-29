@@ -1,0 +1,3 @@
+city,whole_multihop,heldout_multihop,multihop_to_onehop,multihop_to_zero,enter_multihop
+beijing,121,112,5,4,0
+zhengzhou,255,233,15,7,0

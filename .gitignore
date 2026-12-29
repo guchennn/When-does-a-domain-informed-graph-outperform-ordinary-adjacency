@@ -15,3 +15,17 @@ dist/
 *.pem
 *.key
 /.pytest_tmp/
+
+# Recreated from the data manifest and plotting scripts
+/ijgis/data/
+/ijgis/generated/
+/ijgis/maps/fig01/Study_areas.*
+/ijgis/maps/fig01/Locator.png
+/ijgis/maps/fig01/ArcMap_check.json
+/ijgis/maps/fig01/geometry.json
+/ijgis/maps/**/*.lock
+/ijgis/zonal_pipeline/**/data/
+/ijgis/zonal_pipeline/**/*check*.json
+/ijgis/**/*.mxd
+/ijgis/**/*.pkl
+/ijgis/**/*.parquet

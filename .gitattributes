@@ -2,6 +2,9 @@
 *.pdf -text
 *.png -text
 *.pptx -text
+*.shp -text
+*.shx -text
+*.dbf -text
 results/ablation/inference.csv -text whitespace=cr-at-eol
 # Preserve the exact bytes checked by the reproduction manifests on every platform.
 reproduction/** -text whitespace=cr-at-eol

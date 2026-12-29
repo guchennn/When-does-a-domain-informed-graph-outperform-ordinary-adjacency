@@ -1,9 +1,11 @@
 # Run the experiments
 
+See [the article guide](ijgis/README.md) for the current figure numbers and adjacency controls. The original city records require separate access.
+
 Run commands from the repository root with the Python 3.12 virtual environment
 activated. Dependencies are pinned in `requirements.txt` and
 `requirements-train.txt`. Local inputs and generated results go to `data/`,
-`artifacts/` and `reproduced/`. [Environment setup](README.md#install).
+`artifacts/` and `reproduced/`. [Environment setup](README_original.md#install).
 
 ## Included results
 
@@ -67,7 +69,7 @@ Verify the published aggregates with
 ## Prepare the data
 
 Obtain provider access using the data guide, then run each stage.
-[Data access and citations](README.md#data).
+[Data access and citations](README_original.md#data).
 
 ```sh
 floodgnn fetch --city all --source all
